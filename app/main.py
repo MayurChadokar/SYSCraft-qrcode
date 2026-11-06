@@ -8,6 +8,8 @@ from .config import settings
 from .database import Base, engine
 from .routes import qr, uploads, dashboard, template_catalog, bulk
 
+import utils.transport
+import utils.session
 Base.metadata.create_all(engine)
 app = FastAPI(title=settings.app_name, version="1.0.0")
 app.state.limiter = qr.limiter
